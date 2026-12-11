@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Automotive Advisor</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to demo</a>
+    <header class="site-header">
+      <div class="wrap header-content">
+        <div class="wordmark">
+          <span class="wordmark-icon" aria-hidden="true"></span>
+          <span>Automotive Advisor</span>
+        </div>
+        <span class="demo-label">Demo · No real bookings</span>
+      </div>
+    </header>
+
+    <main id="main" class="wrap main-content" tabindex="-1">
+      <div class="intro">
+        <h1>Explore an automotive sales conversation</h1>
+        <p>Choose a scenario and ask a vehicle question. You can review sources and try a simulated handoff to a human advisor.</p>
+      </div>
+
+      <div id="error-banner" class="error-banner" role="alert" hidden>
+        <p id="error-text"></p>
+        <button class="button secondary" id="retry-load" type="button" hidden>Retry</button>
+      </div>
+
+      <div class="workspace">
+        <aside class="panel scenario-panel" aria-labelledby="scenario-heading">
+          <h2 id="scenario-heading">Starting scenario</h2>
+          <div class="scenario-list" id="scenarios" aria-label="Available scenarios" role="group">
+            <p class="muted" id="loading-scenarios">Loading scenarios…</p>
+          </div>
+          <button id="start-session" type="button" class="button primary start-button" disabled>Start conversation</button>
+        </aside>
+
+        <section class="panel chat-panel" aria-labelledby="chat-heading">
+          <header class="chat-header">
+            <div>
+              <h2 id="chat-heading">Conversation</h2>
+              <p class="muted" id="active-scenario">No active scenario</p>
+            </div>
+            <button id="opt-out" type="button" class="button text-button" hidden>Opt out of outreach</button>
+          </header>
+
+          <div class="transcript" id="transcript" role="log" aria-label="Conversation messages" aria-relevant="additions text">
+            <p class="empty-state">Choose a scenario to start a conversation.</p>
+          </div>
+
+          <section class="handoff" id="handoff" aria-labelledby="handoff-heading" hidden>
+            <div>
+              <h3 id="handoff-heading"></h3>
+              <p id="handoff-copy"></p>
+            </div>
+            <div class="handoff-actions" id="handoff-actions" hidden>
+              <button id="decline" type="button" class="button secondary">Decline</button>
+              <button id="accept" type="button" class="button primary">Accept handoff</button>
+            </div>
+          </section>
+
+          <div class="composer">
+            <p class="opt-out-status" id="opt-out-status" role="status" hidden>Outreach is off. You can still ask questions.</p>
+            <form id="message-form">
+              <label class="visually-hidden" for="message">Your message</label>
+              <textarea id="message" rows="2" maxlength="1000" placeholder="Ask about a vehicle, feature, or next step…" disabled></textarea>
+              <button id="send-message" type="submit" class="button primary send-button" disabled>Send</button>
+            </form>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
